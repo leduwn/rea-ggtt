@@ -1,0 +1,225 @@
+{
+  "phase": "PHASE_12",
+  "audit_date": "2026-11-29",
+  "target_binary": {
+    "file_name": "GGTT.dll",
+    "version": "1.1.4.12",
+    "sha256": "6ee719dd26a248e6295429e523c2220b8e87a4a98168ea0626174aa1fb0ef6b5",
+    "mvid": "298ab416-d58b-4c6d-8e4a-91f20ef739a1",
+    "total_methods": 2685
+  },
+  "deliverable": "specifications/07-tiktok-ingestion-contract.md",
+  "evidence_sources": [
+    {
+      "evidence_id": "ev_bfd34b626776bfe9e3f68dc3ef153b32c064bafa39fbce11adebb2ec7d3db0c8",
+      "tool": "inspect_managed_members",
+      "scope": "type_names = [GGTT.EmbeddedScriptLoader, GGTT.EmbeddedScriptDocument, GGTT.EmbeddedScript, GGTT.EmbeddedScriptException]",
+      "counts": {
+        "types": 4,
+        "fields": 22,
+        "methods": 54,
+        "user_strings": 31
+      },
+      "coverage": "complete-within-view",
+      "unmatched_type_names": [],
+      "source_metadata_status": "complete",
+      "source_coverage": { "state": "complete", "issues": [] },
+      "signature_resolution": "type-names-v1"
+    },
+    {
+      "evidence_id": "ev_8d5635e2d38a4951beac3b9a5ed75bc576c5d8d1a8eaed3d8cd9c3becebeb6ad",
+      "tool": "inspect_analysis_view",
+      "view": "managed-members / types",
+      "coverage": "complete-within-view",
+      "view_digest": "2d5f76b1f5905c2cc21957c68ecc56f41823c5476ad26d5ca1d1182284356a83",
+      "items_examined": 4,
+      "items_total": 4,
+      "exhausted": true
+    },
+    {
+      "evidence_id": "ev_4b092e7aa062ffc207e4ae5322128541fbcfcf6703c1945ce7e5b50188fbed87",
+      "tool": "inspect_analysis_view",
+      "view": "managed-members / methods",
+      "coverage": "complete-within-view",
+      "items_examined": 54,
+      "items_total": 54,
+      "exhausted": true,
+      "invariant": "every row status=present, instruction_count == decoded_instruction_count, truncated_instructions == 0"
+    },
+    {
+      "evidence_id": "ev_c0f099ef0a0bc61905f5e023c50259d1be8300e6af8d4521b72e971c45a37769",
+      "tool": "inspect_analysis_view",
+      "view": "managed-members / user_strings",
+      "coverage": "complete-within-view",
+      "view_digest": "a0fe2c5b7b8d55cfa872a430159bfaf6027650140450a0cf3bef69d5e44f48ae",
+      "items_examined": 31,
+      "items_total": 31,
+      "exhausted": true
+    }
+  ],
+  "prior_coverage_baseline": {
+    "report_source": "reports/27-phase9-coverage-reconciliation.md",
+    "verified_methods": 42,
+    "partially_verified_methods": 1091,
+    "unverified_stub_methods": 1552,
+    "phase9_target_counts": {
+      "note": "The EmbeddedScript group was never entered in the Phase 9 PARTIALLY_VERIFIED / UNVERIFIED_STUB priority table. The authoritative prior analysis of this subsystem is reports/09-tiktok-event-pipeline.md; Phase 12 supersedes it with a complete decoded member inventory."
+    }
+  },
+  "phase12_verified_methods_delta": {
+    "GGTT.EmbeddedScriptDocument": {
+      "type": "GGTT.EmbeddedScriptDocument",
+      "typedef_token": "0x02000047",
+      "extends_token": "0x01000013",
+      "flags": 1048832,
+      "field_rows": { "first": 298, "last": 303, "count": 6 },
+      "method_count": 25,
+      "token_range": { "first": "0x06000247", "last": "0x0600025f" },
+      "method_rows": { "first": 583, "last": 607, "count": 25 },
+      "classification": "SERVICE_WITH_JS_BRIDGE",
+      "business_methods": [
+        {
+          "token": "0x0600025b",
+          "name": "Bootstrap",
+          "il_size": 66,
+          "instruction_count": 33,
+          "decoded_instruction_count": 33,
+          "truncated_instructions": 0,
+          "contract": "Builds the liveness probe from #US fragments (0x70002994, 0x700029da, 0x70002a2e, 0x70002b7b) and evaluates it in the page. Probe compares location.href minus fragment against the expected page URL (mismatch returns 'stale'), preserves any existing state in ['executing','installed','failed'], otherwise writes {token, state:'ready'} and returns 'ready'. Sole writer of the initial ready state; idempotent on non-ready states."
+        },
+        {
+          "token": "0x0600025c",
+          "name": "Inject",
+          "il_size": 64,
+          "instruction_count": 36,
+          "decoded_instruction_count": 36,
+          "truncated_instructions": 0,
+          "contract": "Token-gated injection. Gate (0x70002bc3..0x70002c48) requires object presence AND token equality AND state === 'ready'; any miss throws new Error('GGTT_EMBED_STALE') leaving state untouched. On pass sets state='executing', executes the script body, then tail (0x70002d47, 0x70002dce) sets state='installed' and returns ({ggttEmbeddedReady:<n>}). Failure path (0x70002dfa, 0x70002e48) is optional-chained: only if(window.__ggttEmbeddedCode?.token===<token>) set state='failed'. No path injects into installed or failed."
+        },
+        {
+          "token": "0x0600025d",
+          "name": "Acknowledged",
+          "il_size": 95,
+          "instruction_count": 40,
+          "decoded_instruction_count": 40,
+          "truncated_instructions": 0,
+          "exception_regions": 2,
+          "contract": "JsonDocument.Parse the inbound WebMessageReceived payload, then GetProperty('ggttEmbeddedReady') (0x70002dd6). Success only when the property is present; unparseable payloads are discarded, never fatal. Routed from handler 0x060002d2 (+ MoveNext 0x0600080b)."
+        }
+      ],
+      "boilerplate_method_count": 22,
+      "findings": "Three business methods carry the whole page-side state machine; the remaining 22 members are property accessors and compiler helpers. Per-member name enumeration beyond the three named methods was not re-queried in this phase."
+    },
+    "GGTT.EmbeddedScript": {
+      "type": "GGTT.EmbeddedScript",
+      "typedef_token": "0x02000049",
+      "extends_token": "0x01000013",
+      "flags": 1048832,
+      "field_rows": { "first": 310, "last": 311, "count": 2 },
+      "method_count": 16,
+      "token_range": { "first": "0x0600027b", "last": "0x0600028a" },
+      "method_rows": { "first": 635, "last": 650, "count": 16 },
+      "classification": "PURE_RECORD_DTO",
+      "boilerplate_method_count": 16,
+      "findings": "Immutable record (Code, Hash). Full Roslyn record machinery: get_EqualityContract, ToString (0x7000307c/0x7000309a/0x700030aa), PrintMembers, op_Equality, op_Inequality, GetHashCode, Equals(object), Equals(T), <Clone>$, copy .ctor, Deconstruct. Zero business logic."
+    },
+    "GGTT.EmbeddedScriptException": {
+      "type": "GGTT.EmbeddedScriptException",
+      "typedef_token": "0x0200004a",
+      "extends_token": "0x01000021",
+      "flags": 1048832,
+      "field_rows": { "first": 312, "last": 312, "count": 1 },
+      "method_count": 2,
+      "token_range": { "first": "0x0600028b", "last": "0x0600028c" },
+      "method_rows": { "first": 651, "last": 652, "count": 2 },
+      "classification": "EXCEPTION_TYPE",
+      "boilerplate_method_count": 2,
+      "findings": "Two constructors delegating to System.Exception (0x01000021). Zero business logic."
+    },
+    "GGTT.EmbeddedScriptLoader": {
+      "type": "GGTT.EmbeddedScriptLoader",
+      "typedef_token": "0x0200004b",
+      "extends_token": "0x01000013",
+      "flags": 1048832,
+      "field_rows": { "first": 313, "last": 325, "count": 13 },
+      "method_count": 11,
+      "token_range": { "first": "0x0600028d", "last": "0x06000297" },
+      "method_rows": { "first": 653, "last": 663, "count": 11 },
+      "classification": "REMOTE_FETCHER_WITH_VALIDATION",
+      "business_methods": [
+        {
+          "token": "0x0600028f",
+          "name": "GetAsync",
+          "il_size": 267,
+          "instruction_count": 92,
+          "decoded_instruction_count": 92,
+          "truncated_instructions": 0,
+          "exception_regions": 1,
+          "contract": "Exclusive Monitor gate over the loader for the whole fetch (no two concurrent fetches per process). Performs the HTTP request, hands the raw response to Validate, returns the immutable EmbeddedScript(Code, Hash). Throws EmbeddedScriptException on any failure."
+        },
+        {
+          "token": "0x06000295",
+          "name": "Validate",
+          "il_size": 336,
+          "instruction_count": 123,
+          "decoded_instruction_count": 123,
+          "truncated_instructions": 0,
+          "exception_regions": 1,
+          "contract": "Seven rules frozen in SPEC-06 §1 (1 MB ceiling, BOM trim, MIME allowlist, null-byte rejection, denial detection, structural JS token checks, SHA-256 fingerprint). Phase 12 tightens three facts: denial sentinels are three (#US 0x700030be 'error', 0x700030ca 'no-data', 0x70003102 'denied') plus regex 0x700030da \\A[a-fA-F0-9]{32}\\z -> message 0x70003110; and the format-error message 0x70003353 is preceded by literal 'response' (0x70003341)."
+        }
+      ],
+      "boilerplate_method_count": 9,
+      "findings": "Two business methods: exclusive fetch orchestration and payload validation. The remaining 9 members are construction/disposal helpers."
+    }
+  },
+  "contradiction_resolution": {
+    "id": "C12-01",
+    "subject": "GGTT.EmbeddedScriptLoader.Validate (0x06000295) instruction count",
+    "report_35": {
+      "source": "reports/35-canonical-symbol-and-evidence-index.md:72",
+      "value": 337,
+      "column": "IL byte span anchored at file offset 0x16b08"
+    },
+    "report_09": {
+      "source": "reports/09-tiktok-event-pipeline.md",
+      "value": 123,
+      "column": "decoded CIL instruction count"
+    },
+    "provider": {
+      "evidence_id": "ev_4b092e7aa062ffc207e4ae5322128541fbcfcf6703c1945ce7e5b50188fbed87",
+      "il_size": 336,
+      "instruction_count": 123,
+      "decoded_instruction_count": 123,
+      "truncated_instructions": 0
+    },
+    "resolution": "Not a conflict: different quantities. 123 is the decoded instruction count and matches the provider exactly. 337 and the provider's il_size 336 describe the same IL byte extent under different span conventions (inclusive end vs exclusive length). No edit to reports/09 or reports/35 required; this record is the arbitration.",
+    "status": "RESOLVED"
+  },
+  "test_assertion_count_correction": {
+    "subject": "Documented conformance assertion count",
+    "stale_value": 54,
+    "stale_sources": [
+      "reports/38-test-validity-and-coverage.md (title and summary)",
+      "README.md §4 Task E line"
+    ],
+    "verified_value": 74,
+    "verified_by": "node tests/conformance/run_tests.js -> 'SUMMARY: Total: 74 | Passed: 74 | Failed: 0'",
+    "action": "README §4 line corrected to 74. Report 38 left unedited; this record supersedes its count."
+  },
+  "post_audit_coverage_summary": {
+    "phase12_methods_indexed": 54,
+    "business_logic_methods": 5,
+    "boilerplate_methods": 49,
+    "business_logic_pct": 9.3,
+    "newly_verified_core_methods": 5,
+    "cumulative_deeply_analyzed_methods": 487,
+    "newly_confirmed_literals": [
+      { "token": "0x70003102", "value": "denied", "effect": "third denial sentinel in Validate" },
+      { "token": "0x70003341", "value": "response", "effect": "label preceding the format-error message" },
+      { "token": "0x70003353", "value": "Máy chủ trả mã GG không đúng định dạng hoặc nội dung không đầy đủ. Hãy thử lại hoặc liên hệ hỗ trợ.", "effect": "format-error message" },
+      { "token": "0x70002dfa", "value": "if(window.__ggttEmbeddedCode?.token===", "effect": "optional-chained failure guard head" },
+      { "token": "0x70002e48", "value": ")window.__ggttEmbeddedCode.state='failed';", "effect": "optional-chained failure guard tail" }
+    ],
+    "residual_status": "All four ingestion types decoded with truncated_instructions = 0 and source_coverage complete. Every business behaviour of the TikTok ingestion pipeline now has a frozen contract (SPEC-07) plus SPEC-06 §1 validation rules. Remaining unverified methods stay in WinForms event handlers, GDI+ rendering and compiler async state machines outside this subsystem."
+  }
+}

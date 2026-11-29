@@ -71,14 +71,16 @@ rea-ggtiktok/
 │   ├── 38-test-validity-and-coverage.md # Phase 10: Kiểm toán độc lập chất lượng bộ test tuân thủ & đột biến
 │   ├── 39-external-boundaries-and-security.md # Phase 10: Đặc tả ranh giới mạng, IPC, threat model & IP
 │   ├── 40-final-technical-research-dossier.md # Phase 10: Hồ sơ nghiên cứu kỹ thuật chung quyết toàn dự án
-│   └── 41-phase10-handoff.md           # Phase 10: Báo cáo nghiệm thu & chuyển giao hoàn tất Phase 10
+│   ├── 41-phase10-handoff.md           # Phase 10: Báo cáo nghiệm thu & chuyển giao hoàn tất Phase 10
+│   └── 42-phase11-residual-type-verification.md # Phase 11: Phân loại 200 method của 5 kiểu tồn đọng & giải trình +7
 ├── specifications/                     # Bộ đặc tả kỹ thuật phòng sạch bất biến (Phase 10)
 │   ├── 01-scoring-engine-contract.md   # SPEC-01: Khế ước tính điểm PK & định tuyến quà 5 tầng
 │   ├── 02-data-persistence-contract.md # SPEC-02: Khế ước SQLite WAL, backup tự động & revision lock
 │   ├── 03-network-protocol-contract.md # SPEC-03: Khế ước WebSocket 3784, Media 3785-3788 & 14 MIME
 │   ├── 04-scenario-engine-contract.md  # SPEC-04: Khế ước kịch bản, điều kiện & trần hàng đợi 256
 │   ├── 05-ai-pose-tracking-contract.md # SPEC-05: Khế ước BlazePose sigmoid, 2254 anchor & squat state
-│   └── 06-security-boundaries-contract.md # SPEC-06: Khế ước bảo mật script, Win32 hotkeys & Named Pipe
+│   ├── 06-security-boundaries-contract.md # SPEC-06: Khế ước bảo mật script, Win32 hotkeys & Named Pipe
+│   └── 07-tiktok-ingestion-contract.md # SPEC-07: Khế ước pipeline ingestion TikTok Live & schema sự kiện
 ├── evidence/                           # Bằng chứng kỹ thuật Clean-Room (Derived Artifacts)
 │   ├── flows/                          # Đặc tả JSON cấu trúc luồng của 3 pipeline trọng điểm
 │   ├── phase7/                         # Ma trận claim-matrix, contract-provenance, unresolved-claims
@@ -90,8 +92,10 @@ rea-ggtiktok/
 │   │   ├── canonical-symbol-index.json # Chỉ mục ký hiệu toàn diện 2.685 methods & 502 types
 │   │   ├── canonical-claims.json       # 12 khẳng định chuẩn mực CIL & 3 lý thuyết bị bác bỏ
 │   │   └── coverage-delta.json         # Báo cáo mở rộng độ bao phủ 55 method & 136 DTOs
-│   └── phase11/                        # Xác minh nhóm kiểu tồn đọng cấp thành viên (Phase 11)
-│       └── coverage-delta.json         # Phân loại 200 method của 5 type & giải trình chênh lệch +7
+│   ├── phase11/                        # Xác minh nhóm kiểu tồn đọng cấp thành viên (Phase 11)
+│   │   └── coverage-delta.json         # Phân loại 200 method của 5 type & giải trình chênh lệch +7
+│   └── phase12/                        # Giải mã đầy đủ pipeline ingestion TikTok (Phase 12)
+│       └── coverage-delta.json         # 54/54 method của 4 type EmbeddedScript*, giải quyết mâu thuẫn 337 vs 123
 ├── tests/                              # Bộ kiểm thử tuân thủ ngoại tuyến & đột biến (Test Harness)
 │   ├── conformance/                    # Bộ test độc lập không tải nhị phân (74/74 assertions PASS)
 │   │   ├── fixtures/                   # Dữ liệu kiểm thử giả lập 11 nhóm TC1 -> TC11
@@ -169,10 +173,12 @@ rea-ggtiktok/
   - [x] **Task B**: Cơ sở dữ liệu ký hiệu & khế ước chuẩn mực (2.685 methods, 502 types, 12 claims): [35-canonical-symbol-and-evidence-index.md](reports/35-canonical-symbol-and-evidence-index.md), [canonical-symbol-index.json](evidence/phase10/canonical-symbol-index.json), [canonical-claims.json](evidence/phase10/canonical-claims.json).
   - [x] **Task C**: Xác minh sâu 55 method nghiệp vụ và chứng minh 136 method là compiler record DTO boilerplate: [36-high-value-method-verification.md](reports/36-high-value-method-verification.md), [coverage-delta.json](evidence/phase10/coverage-delta.json).
   - [x] **Task D**: Đóng băng 6 khế ước hành vi chuẩn mực phòng sạch bất biến: [37-canonical-behavioral-contracts.md](reports/37-canonical-behavioral-contracts.md), bộ đặc tả [specifications/](specifications/).
-  - [x] **Task E**: Kiểm toán độc lập tính hợp lệ & độ nhạy bộ kiểm thử (54 conformance PASS, 15 biên PASS, 11 mutants killed 100%): [38-test-validity-and-coverage.md](reports/38-test-validity-and-coverage.md).
+  - [x] **Task E**: Kiểm toán độc lập tính hợp lệ & độ nhạy bộ kiểm thử (74 conformance PASS, 15 biên PASS, 11 mutants killed 100%): [38-test-validity-and-coverage.md](reports/38-test-validity-and-coverage.md).
   - [x] **Task F**: Phân tích ranh giới bên ngoài (mạng, IPC, threat model) & quy tắc bản quyền phòng sạch: [39-external-boundaries-and-security.md](reports/39-external-boundaries-and-security.md).
   - [x] **Task G**: Hồ sơ nghiên cứu kỹ thuật chung quyết & Báo cáo bàn giao Phase 10: [40-final-technical-research-dossier.md](reports/40-final-technical-research-dossier.md), [41-phase10-handoff.md](reports/41-phase10-handoff.md).
 - [x] **Phase 11: Residual Type Verification**:
   - [x] Phân loại cấp thành viên 200/200 method của 5 kiểu tồn đọng; giải trình chênh lệch 193 → 200 tới từng token; đặc tả đầy đủ 3 phương thức nghiệp vụ của `GGTT.TikTokVideoCatalogCommand`: [42-phase11-residual-type-verification.md](reports/42-phase11-residual-type-verification.md), [coverage-delta.json](evidence/phase11/coverage-delta.json).
+- [x] **Phase 12: TikTok Live Ingestion Contract**:
+  - [x] Giải mã đầy đủ 54/54 method của 4 kiểu `GGTT.EmbeddedScriptDocument`, `GGTT.EmbeddedScript`, `GGTT.EmbeddedScriptException`, `GGTT.EmbeddedScriptLoader` (zero truncated instruction); đóng băng SPEC-07 bốn giai đoạn vòng đời & schema `TikTokGiftEvent`; giải quyết mâu thuẫn 337 vs 123 (IL byte span vs decoded instruction count): [07-tiktok-ingestion-contract.md](specifications/07-tiktok-ingestion-contract.md), [coverage-delta.json](evidence/phase12/coverage-delta.json).
 
 Mọi kết luận kỹ thuật đều đạt trạng thái kiểm toán chuẩn hóa (CONFIRMED / INFERRED / SPECULATIVE) dựa trên dữ liệu giải mã nhị phân có thể kiểm chứng độc lập. Clean-Room Ready 100%.
