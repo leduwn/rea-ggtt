@@ -1,0 +1,114 @@
+{
+  "phase": "PHASE_13",
+  "audit_date": "2026-11-29",
+  "task": "Version delta reconstruction: GGTT.dll 1.1.4.12 -> 1.1.4.13",
+  "target_binary": {
+    "file_name": "GGTT.dll",
+    "version": "1.1.4.13",
+    "file_version": "1.1.4.13",
+    "product_version": "1.1.4.13",
+    "file_description": "GGTT",
+    "sha256": "af2967c2b1fd5c68e07aba2958ff34acf46538c7b8099570b5eebac3e8fa218a",
+    "size_bytes": 7723520,
+    "format": "ECMA-335 CLI managed assembly (PE32, machine 0x014c, AnyCPU)",
+    "target_framework": ".NETCoreApp v10.0 + Microsoft.WindowsDesktop.App",
+    "local_path": "ggtt-src/bin/Debug/net10.0-windows/GGTT.dll",
+    "runtime_log_corroboration": {
+      "path": "%LOCALAPPDATA%/JQ_Projects/Logs/GGTT-current.log",
+      "version_line": "Phiên bản: 1.1.4.13",
+      "run_window": "2026-11-29 10:43:34 .. 10:45:32",
+      "outcome": "Ứng dụng đóng bình thường"
+    }
+  },
+  "baseline_binary": {
+    "file_name": "GGTT.dll",
+    "version": "1.1.4.12",
+    "sha256": "6ee719dd26a248e6295429e523c2220b8e87a4a98168ea0626174aa1fb0ef6b5",
+    "mvid": "298ab416-d58b-4c6d-8e4a-91f20ef739a1",
+    "size_bytes": 7709184,
+    "local_path": "C:/Program Files (x86)/GGTT/GGTT.dll",
+    "note": "Baseline bytes are NOT redistributed. Only its digest and decompiled-shape summary are recorded."
+  },
+  "size_delta_bytes": 14336,
+  "inventory_delta": {
+    "types": { "before": 502, "after": 514, "delta": 12 },
+    "fields": { "before": 2959, "after": 3036, "delta": 77 },
+    "methods": { "before": 2685, "after": 2737, "delta": 52 },
+    "member_refs": { "before": 2339, "after": 2343, "delta": 4 },
+    "call_edges": { "before": 17073, "after": 17362, "delta": 289 },
+    "field_accesses": { "before": 14392, "after": 14832, "delta": 440 },
+    "user_strings": { "before": 2352, "after": 2401, "delta": 49 }
+  },
+  "evidence_sources": [
+    {
+      "evidence_id": "ev_56470fd5747731149d92472852deb0874d0b48b926999fcfb544ccabfd48d77d",
+      "tool": "inspect_managed_artifact",
+      "provider": "rea-dotnet-static v1",
+      "scope": "full assembly metadata inventory of v1.1.4.13",
+      "coverage": "complete"
+    },
+    {
+      "evidence_id": "ev_8e642a194166a215333a2c6fa8feafd46c74191265d678068fcf28b36fc648c0",
+      "tool": "inspect_analysis_view",
+      "view": "managed-artifact / summary",
+      "coverage": "complete-within-view",
+      "view_digest": "8cf99e715c3a9b3e6b3c87defea91a755829785321366d78f06ebae440bbd7bc",
+      "items_examined": 3905,
+      "items_total": 3905,
+      "exhausted": true,
+      "invariant": "artifact.sha256 == af2967c2b1fd5c68e07aba2958ff34acf46538c7b8099570b5eebac3e8fa218a"
+    },
+    {
+      "tool": "ilspycmd",
+      "version": "11.2.0.10050",
+      "scope": "full assembly decompile of BOTH versions, then recursive file diff",
+      "note": "Method of record for the code delta. The REA managed-members views page 600+ rows at ~200 KB per view, which is unusable for whole-assembly comparison; decompile-and-diff is exhaustive at file granularity and cheap.",
+      "limitation": "Decompiler output is a derived representation, not shipped C# source. Structural equality of the diff is established against ILSpy 11.2; it does not prove authoring intent."
+    }
+  ],
+  "new_types": [
+    { "name": "GGTT.EffectsBridge.Effects.AccumulationBinding", "file": "AccumulationBinding.cs", "lines": 23, "kind": "sealed class", "role": "maps an accumulated value onto one compositor layer property" },
+    { "name": "GGTT.EffectsBridge.Effects.AccumulationInfo", "file": "AccumulationInfo.cs", "lines": 29, "kind": "sealed class", "role": "wire status pushed back to the UI (matches EffectReply.accumulations)" },
+    { "name": "GGTT.EffectsBridge.Effects.AccumulationRules", "file": "AccumulationRules.cs", "lines": 79, "kind": "static class", "role": "manifest validation; Capability = \"accumulation-v1\"" },
+    { "name": "GGTT.EffectsBridge.Effects.AccumulationSettings", "file": "AccumulationSettings.cs", "lines": 29, "kind": "sealed class", "role": "manifest configuration block" },
+    { "name": "GGTT.EffectsBridge.Effects.AccumulationState", "file": "AccumulationState.cs", "lines": 222, "kind": "sealed class", "role": "accumulation state machine (time drain / steps batch decay)" },
+    { "name": "GGTT.EffectsBridge.Effects.SharedSubjectRules", "file": "SharedSubjectRules.cs", "lines": 74, "kind": "static class", "role": "manifest validation; Capability = \"shared-subject-v1\"" },
+    { "name": "GGTT.EffectsBridge.Effects.SharedSubjectSettings", "file": "SharedSubjectSettings.cs", "lines": 15, "kind": "sealed class", "role": "shared-subject role/camera/attached-layer configuration" }
+  ],
+  "modified_types": [
+    { "file": "GGTT.EffectsBridge.Effects/CompositeRules.cs", "change": "capability allow-list extended; SharedSubjectRules.Validate(m) and AccumulationRules.Validate(m) wired into the composite gate" },
+    { "file": "GGTT.EffectsBridge.Effects/EffectCommand.cs", "change": "+ accumulationAmount (int), + accumulationDirection (int = 1)" },
+    { "file": "GGTT.EffectsBridge.Effects/EffectInfo.cs", "change": "+ accumulationMode" },
+    { "file": "GGTT.EffectsBridge.Effects/EffectManifest.cs", "change": "+ sharedSubject, + accumulation" },
+    { "file": "GGTT.EffectsBridge.Effects/EffectReply.cs", "change": "+ accumulations" },
+    { "file": "GGTT.EffectsBridge.Effects/EffectRules.cs", "change": "schemaVersion 2 requirement for accumulation; command allow-list 11 -> 14; per-command amount/direction/volume validation" },
+    { "file": "GGTT.EffectsBridge.Effects/ScenarioRules.cs", "change": "condition kind set 3 -> 4 (adds \"accumulation\"); condition allow-list 11 -> 12" },
+    { "file": "GGTT/Google_Tiktok_Form.cs", "lines_before": 5667, "lines_after": 5718, "change": "effect-bridge command allow-list 7 -> 10; accumulate: pending key; compensating stop on cancelled accumulate; OpenStoreFromSettings gateway; child settings-form disposal on close; formsetting.Show() without owner" },
+    { "file": "GGTT/Google_Tiktok_Setting.cs", "lines_before": 349, "lines_after": 354, "change": "OnLoad -> RestoreWindowPlacement(); message routing for opengamestore / openeffectstore" },
+    { "file": "Properties/AssemblyInfo.cs", "change": "version attributes 1.1.4.12 -> 1.1.4.13" }
+  ],
+  "protocol_surface_delta": {
+    "commands_added": ["accumulate", "stopAccumulations", "cancelAccumulation"],
+    "effect_bridge_command_allow_list": { "before": 7, "after": 10, "items": ["status", "catalog", "play", "prepare", "retime", "stop", "stopAll", "accumulate", "stopAccumulations", "cancelAccumulation"] },
+    "capabilities_added": ["accumulation-v1", "accumulation-time-v1", "accumulation-steps-v1", "shared-subject-v1"],
+    "scenario_condition_kinds": { "before": ["time", "distance", "state"], "after": ["time", "distance", "state", "accumulation"] },
+    "accumulation_fields": ["remainingMs", "level", "progress", "full", "empty", "added", "subtracted"],
+    "web_message_routes_added": ["opengamestore", "openeffectstore"]
+  },
+  "provenance_guard": {
+    "not_delivered": [
+      "Original GGTT.dll binary bytes",
+      "Raw CIL extraction under evidence/cil/",
+      "Proprietary RSA public key 0x700061e8",
+      "Any decompiled source file content"
+    ],
+    "distribution_note": "Decompiled trees live at ggtt-src/.decompile-11413/ and .decompile-11412/, both gitignored. Derived work of proprietary third-party software; identifiers banned by SPEC-07 section 5 appear inside them and must never be republished."
+  },
+  "limitations": [
+    "No MVID is recorded for v1.1.4.13. The managed-artifact summary view used here reports artifact SHA-256 and inventory counts; the module version ID was not queried for the new build.",
+    "TypeDef delta is +12 while only 7 new source-visible types were recovered. The remaining +5 TypeDefs were not individually enumerated; they are plausibly compiler-generated closure/nested types emitted for the LINQ lambdas in AccumulationRules and SharedSubjectRules, but that attribution is inference and is not established by evidence.",
+    "GGTT.csproj shows 9 textual differences against the 1.1.4.12 project file. All are HintPath rewrites from the local build environment; none is part of the shipped behavioral delta and none is reported as such.",
+    "AccumulationState has no caller anywhere inside GGTT.dll (grep over the full decompiled tree returns only its own definition), and accumulationMode appears only at EffectInfo.cs:16. GGTT.dll validates manifests and forwards GGTT.Effects.v1 wire commands; the accumulation tick loop runs in the overlay/Studio runtime, which is not among the analyzed deliverables. Do not describe GGTT.dll as implementing the accumulation engine.",
+    "Server-side behavior on jqsvn.com and the Discord webhook remains UNKNOWN: no network requests were issued, by design."
+  ]
+}

@@ -13,13 +13,14 @@ Mục tiêu cốt lõi: Phân tích kiến trúc, công nghệ, chức năng, bu
   - Định dạng: AMD64 PE32+ Executable (175,104 bytes)
   - SHA-256: `a56efabe710a75d12df8c2aacd16870e6bdde371e8f43f22873cad1c2db7d94b`
   - Vai trò: .NET AppHost Bootloader (nạp CLR và ủy quyền cho `GGTT.dll`)
-- **Module nghiệp vụ chính (Primary Logic)**: `C:\Program Files (x86)\GGTT\GGTT.dll`
-  - Định dạng: ECMA-335 CLI Managed Assembly (7,709,184 bytes)
-  - SHA-256: `6ee719dd26a248e6295429e523c2220b8e87a4a98168ea0626174aa1fb0ef6b5`
-  - MVID: `298ab416-d58b-4c6d-8e4a-91f20ef739a1`
-  - Phiên bản: `1.1.4.12`
+- **Module nghiệp vụ chính (Primary Logic)**: `GGTT.dll` — bản phân tích hiện hành **1.1.4.13**
+  - Định dạng: ECMA-335 CLI Managed Assembly (PE32, AnyCPU, 7,723,520 bytes)
+  - SHA-256: `af2967c2b1fd5c68e07aba2958ff34acf46538c7b8099570b5eebac3e8fa218a`
+  - MVID: chưa truy vấn cho bản 1.1.4.13
+  - Phiên bản: `1.1.4.13`
   - Target Framework: `.NETCoreApp,Version=v10.0` kết hợp `Microsoft.WindowsDesktop.App`
-  - Thống kê: 502 TypeDefs, 2,685 MethodDefs, 2,959 Fields, 17,073 Call Edges, 2,352 User Strings.
+  - Thống kê: 514 TypeDefs, 2,737 MethodDefs, 3,036 Fields, 17,362 Call Edges, 2,401 User Strings.
+  - Delta so với baseline **1.1.4.12** (`C:\Program Files (x86)\GGTT\GGTT.dll`, 7,709,184 bytes, SHA-256 `6ee719dd26a248e6295429e523c2220b8e87a4a98168ea0626174aa1fb0ef6b5`, MVID `298ab416-d58b-4c6d-8e4a-91f20ef739a1`): +14,336 bytes, +12 TypeDefs, +52 MethodDefs, +77 Fields, +289 Call Edges, +49 User Strings. Chi tiết: [reports/43-accumulation-and-shared-subject-delta.md](reports/43-accumulation-and-shared-subject-delta.md), [evidence/phase13/delta-11412-to-11413.json](evidence/phase13/delta-11412-to-11413.json).
 - **Thư mục cài đặt**: `C:\Program Files (x86)\GGTT` (360 files đã đối soát chuẩn mực)
 - **Workspace phân tích**: `rea-ggtiktok`
 

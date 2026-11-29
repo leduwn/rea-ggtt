@@ -14,6 +14,8 @@ evidence/xrefs/
 
 # 1b. Local-only decompiled source tree (derived work; never published)
 ggtt-src/
+.decompile-11412/
+.decompile-11413/
 
 # 2. Local Environment & Development Artifacts
 .claude/
