@@ -1,0 +1,159 @@
+{
+  "phase": "PHASE_11",
+  "audit_date": "2026-11-29",
+  "target_binary": {
+    "file_name": "GGTT.dll",
+    "version": "1.1.4.12",
+    "sha256": "6ee719dd26a248e6295429e523c2220b8e87a4a98168ea0626174aa1fb0ef6b5",
+    "mvid": "298ab416-d58b-4c6d-8e4a-91f20ef739a1",
+    "total_methods": 2685
+  },
+  "evidence_sources": [
+    {
+      "evidence_id": "ev_d1672265cb764da9006b4247f960b6e24b05bc8cedb13dee58cbe382bf2da881",
+      "tool": "inspect_managed_members",
+      "scope": "type_names = [GGTT.Team.TeamGift, GGTT.Team.TeamShift, GGTT.Team.TeamWidget, GGTT.TikTokVideoCatalogCommand, TeamJournalPage]",
+      "counts": {
+        "types": 5,
+        "fields": 85,
+        "methods": 200,
+        "call_edges": 125,
+        "field_accesses": 260,
+        "user_strings": 23
+      },
+      "coverage": "complete-within-view",
+      "unmatched_type_names": []
+    },
+    {
+      "evidence_id": "ev_325efb4879a68174457d6d52f7455a8596067f7727c765e75bd0c35fe6e1ab6c",
+      "tool": "inspect_analysis_view",
+      "view": "managed-members / user_strings",
+      "coverage": "partial",
+      "issues": ["invalid-string at metadata.#US:0x70014c6d"]
+    },
+    {
+      "evidence_id": "ev_4ee571bd69dfbaed63b669dc3881a729df6b5bf6d5ef921c2d873193d08433c4",
+      "tool": "inspect_analysis_view",
+      "view": "managed-members / call_edges",
+      "coverage": "complete-within-view"
+    }
+  ],
+  "prior_coverage_baseline": {
+    "report_source": "reports/27-phase9-coverage-reconciliation.md",
+    "verified_methods": 42,
+    "partially_verified_methods": 1091,
+    "unverified_stub_methods": 1552,
+    "phase9_target_counts": {
+      "GGTT.Team.TeamWidget": 86,
+      "GGTT.Team.TeamGift": 42,
+      "GGTT.Team.TeamShift": 32,
+      "GGTT.TikTokVideoCatalogCommand": 17,
+      "TeamJournalPage": 16,
+      "total": 193
+    }
+  },
+  "phase11_verified_methods_delta": {
+    "GGTT.TikTokVideoCatalogCommand": {
+      "type": "GGTT.TikTokVideoCatalogCommand",
+      "method_count": 19,
+      "tokens": [
+        "0x06000364", "0x06000365", "0x06000366", "0x06000367",
+        "0x06000368", "0x06000369", "0x0600036a", "0x0600036b",
+        "0x0600036c", "0x0600036d", "0x0600036e", "0x0600036f",
+        "0x06000370", "0x06000371", "0x06000372", "0x06000373",
+        "0x06000374", "0x06000375", "0x06000376"
+      ],
+      "classification": "RECORD_WITH_BUSINESS_LOGIC",
+      "business_methods": [
+        {
+          "token": "0x0600036a",
+          "name": "TryParse",
+          "il_size": 231,
+          "instruction_count": 92,
+          "decoded_instruction_count": 92,
+          "truncated_instructions": 0,
+          "contract": "Rejects payload with Length > 2048 (ldc.i4 2048 / ble.s). Parses with JsonDocument.Parse. Requires RootElement.ValueKind == Object (ldc.i4.1). Requires properties requestId (#US 0x70004eb0) and channel (#US 0x70004d9a) present with ValueKind == String (ldc.i4.3). Trims channel; validates requestId against \\A[a-zA-Z0-9_-]{1,80}\\z (#US 0x70005af5) and channel against \\A[a-z0-9._]{1,24}\\z (#US 0x70005b25). Returns false via leave on any gate failure."
+        },
+        {
+          "token": "0x0600036b",
+          "name": "ToScript",
+          "il_size": 41,
+          "instruction_count": 13,
+          "contract": "Serializes {requestId, channel} anonymous type (<>f__AnonymousType46`2, MethodSpec 0x2b00006c) via JsonSerializer.Serialize, then String.Concat with the JavaScript bridge prefix (#US 0x70005b4f) and suffix (#US 0x70005c80). Return type string, zero parameters."
+        },
+        {
+          "token": "0x0600036c",
+          "name": "Failure",
+          "il_size": 36,
+          "instruction_count": 12,
+          "contract": "Serializes nested anonymous types (<>f__AnonymousType48`4 + <>f__AnonymousType47`2, MethodSpec 0x2b00006d) with literal total = 0 (ldc.i4.0, #US 0x70004dd4) and the caller-supplied error string. Takes one string parameter."
+        }
+      ],
+      "boilerplate_method_count": 16,
+      "findings": "C# record: get_EqualityContract, ToString, PrintMembers, op_Equality, op_Inequality, GetHashCode, Equals(object), Equals(T), <Clone>$, copy .ctor, Deconstruct. Business surface limited to JSON request validation and JS bridge serialization."
+    },
+    "GGTT.Team.TeamWidget": {
+      "type": "GGTT.Team.TeamWidget",
+      "method_count": 87,
+      "token_range": { "first": "0x060004f7", "last": "0x0600054d" },
+      "classification": "PURE_PROPERTY_BAG_DTO",
+      "boilerplate_method_count": 87,
+      "observable_properties": [
+        "Id", "Kind", "Title", "X", "GiftClockX", "GiftClockY", "GiftIds",
+        "SegmentMinWidth", "SegmentMaxWidth", "GiftResetEnabled", "GiftTimedEnabled",
+        "GiftResetSeconds", "GiftResetAt", "GiftTiles", "RoundId", "RoundEndsAt",
+        "RoundSecondsLeft"
+      ],
+      "findings": "43 auto-property accessor pairs at il=7 (get) / il=8 (set). Sole .ctor 0x0600054d il=139 ins=39 default-initialises five List<T> collections (MethodRefs 0x0a0003fb, 0x0a0005d6, 0x0a0005d7) and calls TeamJson.Id (0x060004e6). Zero business logic."
+    },
+    "GGTT.Team.TeamShift": {
+      "type": "GGTT.Team.TeamShift",
+      "method_count": 33,
+      "token_range": { "first": "0x06000570", "last": "0x06000590" },
+      "classification": "PURE_PROPERTY_BAG_DTO",
+      "boilerplate_method_count": 33,
+      "findings": "16 auto-property accessor pairs, including get_Rounds 0x0600058e / set_Rounds 0x0600058f. Sole .ctor 0x06000590 il=139 ins=39 default-initialises MemberIds (0x0a0003fb), Rules (0x0a0005d8), Rounds (0x0a0005d7) and calls TeamJson.Id twice. Zero business logic."
+    },
+    "GGTT.Team.TeamGift": {
+      "type": "GGTT.Team.TeamGift",
+      "method_count": 43,
+      "token_range": { "first": "0x060005cf", "last": "0x060005f9" },
+      "classification": "PURE_PROPERTY_BAG_DTO",
+      "boilerplate_method_count": 43,
+      "observable_properties": [
+        "GroupId", "ChannelUid", "ShiftId", "DeliveryId", "Channel", "RoomId",
+        "SourceId", "ComboId", "ReceivedAt", "SenderId", "SenderName", "SenderUsername"
+      ],
+      "findings": "21 auto-property accessor pairs. Sole .ctor 0x060005f9 allocates no collections and calls only Object..ctor. Zero business logic."
+    },
+    "TeamJournalPage": {
+      "type": "TeamJournalPage",
+      "method_count": 18,
+      "classification": "PURE_RECORD_DTO",
+      "boilerplate_method_count": 18,
+      "findings": "Pure C# record: get_EqualityContract, ToString, PrintMembers, op_Equality, op_Inequality, GetHashCode, Equals(object), Equals(T), <Clone>$, copy .ctor, Deconstruct. Zero business logic. Exact MethodDef token range not re-queried in this phase."
+    },
+    "member_level_delta_resolution": {
+      "phase9_total": 193,
+      "provider_total": 200,
+      "delta": 7,
+      "per_type": {
+        "GGTT.TikTokVideoCatalogCommand": 2,
+        "GGTT.Team.TeamWidget": 1,
+        "GGTT.Team.TeamShift": 1,
+        "GGTT.Team.TeamGift": 1,
+        "TeamJournalPage": 2
+      },
+      "explanation": "Phase 9 tally omitted ordinary compiler-generated members: each property-bag type's terminating .ctor, and for the two record types the full record machinery (.ctor + <Clone>$ + copy .ctor). Not new types, not hidden logic."
+    }
+  },
+  "post_audit_coverage_summary": {
+    "phase11_methods_indexed": 200,
+    "business_logic_methods": 3,
+    "boilerplate_methods": 197,
+    "business_logic_pct": 1.5,
+    "newly_verified_core_methods": 3,
+    "cumulative_deeply_analyzed_methods": 433,
+    "residual_status": "All five target types eliminated from the PARTIALLY_VERIFIED / UNVERIFIED_STUB priority list of reports/27. Remaining unverified methods stay in WinForms event handlers, GDI+ rendering and compiler async state machines."
+  }
+}

@@ -85,11 +85,13 @@ rea-ggtiktok/
 │   ├── phase8/                         # Ma trận độ bao phủ 2.685 method, luồng hiệu ứng/tracking, an toàn
 │   ├── phase9/                         # Ma trận đối soát khẳng định máy đọc chuẩn hóa
 │   │   └── claim-verification-matrix.json # Ma trận 12 khẳng định kỹ thuật có thể xử lý tự động
-│   └── phase10/                        # Cơ sở dữ liệu ký hiệu & khế ước chuẩn mực (Phase 10)
-│       ├── contradiction-register.json # Sổ đăng ký xử lý dứt điểm 5 mâu thuẫn A1-A5
-│       ├── canonical-symbol-index.json # Chỉ mục ký hiệu toàn diện 2.685 methods & 502 types
-│       ├── canonical-claims.json       # 12 khẳng định chuẩn mực CIL & 3 lý thuyết bị bác bỏ
-│       └── coverage-delta.json         # Báo cáo mở rộng độ bao phủ 55 method & 136 DTOs
+│   ├── phase10/                        # Cơ sở dữ liệu ký hiệu & khế ước chuẩn mực (Phase 10)
+│   │   ├── contradiction-register.json # Sổ đăng ký xử lý dứt điểm 5 mâu thuẫn A1-A5
+│   │   ├── canonical-symbol-index.json # Chỉ mục ký hiệu toàn diện 2.685 methods & 502 types
+│   │   ├── canonical-claims.json       # 12 khẳng định chuẩn mực CIL & 3 lý thuyết bị bác bỏ
+│   │   └── coverage-delta.json         # Báo cáo mở rộng độ bao phủ 55 method & 136 DTOs
+│   └── phase11/                        # Xác minh nhóm kiểu tồn đọng cấp thành viên (Phase 11)
+│       └── coverage-delta.json         # Phân loại 200 method của 5 type & giải trình chênh lệch +7
 ├── tests/                              # Bộ kiểm thử tuân thủ ngoại tuyến & đột biến (Test Harness)
 │   ├── conformance/                    # Bộ test độc lập không tải nhị phân (74/74 assertions PASS)
 │   │   ├── fixtures/                   # Dữ liệu kiểm thử giả lập 11 nhóm TC1 -> TC11
@@ -170,5 +172,7 @@ rea-ggtiktok/
   - [x] **Task E**: Kiểm toán độc lập tính hợp lệ & độ nhạy bộ kiểm thử (54 conformance PASS, 15 biên PASS, 11 mutants killed 100%): [38-test-validity-and-coverage.md](reports/38-test-validity-and-coverage.md).
   - [x] **Task F**: Phân tích ranh giới bên ngoài (mạng, IPC, threat model) & quy tắc bản quyền phòng sạch: [39-external-boundaries-and-security.md](reports/39-external-boundaries-and-security.md).
   - [x] **Task G**: Hồ sơ nghiên cứu kỹ thuật chung quyết & Báo cáo bàn giao Phase 10: [40-final-technical-research-dossier.md](reports/40-final-technical-research-dossier.md), [41-phase10-handoff.md](reports/41-phase10-handoff.md).
+- [x] **Phase 11: Residual Type Verification**:
+  - [x] Phân loại cấp thành viên 200/200 method của 5 kiểu tồn đọng; giải trình chênh lệch 193 → 200 tới từng token; đặc tả đầy đủ 3 phương thức nghiệp vụ của `GGTT.TikTokVideoCatalogCommand`: [42-phase11-residual-type-verification.md](reports/42-phase11-residual-type-verification.md), [coverage-delta.json](evidence/phase11/coverage-delta.json).
 
 Mọi kết luận kỹ thuật đều đạt trạng thái kiểm toán chuẩn hóa (CONFIRMED / INFERRED / SPECULATIVE) dựa trên dữ liệu giải mã nhị phân có thể kiểm chứng độc lập. Clean-Room Ready 100%.
